@@ -1,0 +1,51 @@
+@font-face { font-family: 'Franklin'; font-weight: 500; font-display: swap; src: url('bilgi/fonts/libre-franklin-latin-ext-500-normal.woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: 'Franklin'; font-weight: 500; font-display: swap; src: url('bilgi/fonts/libre-franklin-latin-500-normal.woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: 'Franklin'; font-weight: 800; font-display: swap; src: url('bilgi/fonts/libre-franklin-latin-ext-800-normal.woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: 'Franklin'; font-weight: 800; font-display: swap; src: url('bilgi/fonts/libre-franklin-latin-800-normal.woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: 'Saira'; font-display: swap; src: url('direnis/fonts/saira-stencil-one-latin-ext-400-normal.woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: 'Saira'; font-display: swap; src: url('direnis/fonts/saira-stencil-one-latin-400-normal.woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: 'Alegreya'; font-weight: 800; font-display: swap; src: url('vampir/fonts/alegreya-latin-ext-800-normal.woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: 'Alegreya'; font-weight: 800; font-display: swap; src: url('vampir/fonts/alegreya-latin-800-normal.woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: 'Caslon'; font-weight: 700; font-display: swap; src: url('bilgi/fonts/libre-caslon-text-latin-ext-700-normal.woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: 'Caslon'; font-weight: 700; font-display: swap; src: url('bilgi/fonts/libre-caslon-text-latin-700-normal.woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+
+/* Üç oyunun kendi dünyası yan yana üç kapı gibi durur; sayfanın kendisi geri çekilir. */
+* { box-sizing: border-box; margin: 0; }
+html { font-size: 1.8518vh; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #0e0d10; color: #f3eee4; font-family: 'Franklin', sans-serif; font-weight: 500; }
+header { padding: 2.2rem 3rem 1.6rem; display: flex; align-items: baseline; justify-content: space-between; }
+h1 { font-family: 'Franklin', sans-serif; font-weight: 800; font-size: 2.9rem; letter-spacing: -.02em; }
+header p { max-width: 42rem; font-size: 1.2rem; line-height: 1.4; color: #c5bfb4; text-align: right; }
+main { flex: 1; display: flex; min-height: 24rem; }
+.oyun { position: relative; flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 2.6rem 3rem; color: #fff; text-decoration: none; background: #222 center / cover no-repeat; transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1); overflow: hidden; }
+.oyun::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(rgba(10, 9, 12, .12) 30%, rgba(10, 9, 12, .88) 82%); }
+.oyun > span { position: relative; }
+.oyun:hover, .oyun:focus { flex-grow: 1.22; outline: none; }
+.oyun:focus-visible { box-shadow: inset 0 0 0 .4rem #fff; }
+.ad { font-size: 4.3rem; line-height: 1.05; white-space: nowrap; }
+.ne { margin-top: .9rem; font-size: 1.35rem; line-height: 1.4; max-width: 25rem; min-height: 3.8rem; }
+.kac { margin-top: 1rem; font-weight: 800; font-size: 1.15rem; padding-top: .7rem; border-top: .2rem solid currentColor; }
+.direnis { background-image: url('direnis/img/win-resistance.webp'); background-position: 12% 100%; } .direnis .ad { font-family: 'Saira', sans-serif; text-transform: none; } .direnis .kac { color: #e8a08c; }
+.vampir { background-image: url('vampir/img/meydan-gece.webp'); background-position: 62% 50%; } .vampir .ad { font-family: 'Alegreya', serif; font-weight: 800; } .vampir .kac { color: #f2b968; }
+.bilgi { background-image: url('bilgi/img/salon.webp'); background-position: 8% 50%; } .bilgi .ad { font-family: 'Caslon', serif; font-weight: 700; } .bilgi .kac { color: #d9bd83; }
+footer { display: flex; align-items: center; justify-content: space-between; padding: 1.3rem 3rem 1.5rem; }
+form { display: flex; align-items: center; flex-wrap: wrap; }
+label { font-size: 1.1rem; margin-right: 1.2rem; }
+form div { display: flex; }
+input { width: 15rem; height: 3rem; padding: 0 1rem; border: 0; border-radius: .3rem 0 0 .3rem; background: #f3eee4; color: #17151a; font: 800 1.25rem 'Franklin', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+input::placeholder { color: #77716a; font-weight: 500; }
+button { height: 3rem; padding: 0 1.4rem; border: 0; border-radius: 0 .3rem .3rem 0; background: #d9bd83; color: #17151a; font: 800 1.1rem 'Franklin', sans-serif; cursor: pointer; }
+input:focus-visible, button:focus-visible { outline: .2rem solid #fff; outline-offset: .15rem; }
+#kod-notu { margin-left: 1.2rem; font-size: 1.05rem; color: #f2c9a0; }
+#kod-notu:empty { display: none; }
+.gizlilik { max-width: 46rem; font-size: .95rem; line-height: 1.45; color: #a49e95; text-align: right; }
+
+@media (max-width: 800px) {
+  html { font-size: 16px; }
+  header { display: block; padding: 1.4rem 1.2rem 1rem; } h1 { font-size: 1.9rem; } header p { text-align: left; font-size: 1rem; margin-top: .6rem; }
+  main { flex-direction: column; order: 3; flex: none; }
+  .oyun { min-height: 13rem; padding: 1.2rem; flex: none; } .ad { font-size: 2.4rem; } .ne { font-size: 1.05rem; min-height: 0; margin-top: .5rem; } .kac { font-size: 1rem; }
+  footer { display: contents; } form { order: 2; display: block; margin: 0 1.2rem 1.4rem; padding: 1.1rem; background: #1e1b21; border-radius: .4rem; } label { display: block; margin: 0 0 .7rem; }
+  input { flex: 1; width: 100%; min-width: 0; } #kod-notu { margin: .7rem 0 0; } .gizlilik { order: 4; text-align: left; padding: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .oyun { transition: none; } }
